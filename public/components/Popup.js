@@ -1,9 +1,5 @@
 export class Popup {
     constructor(selector) {
-        this.open = () => {
-            this.selector.classList.add("popup_is-opened");
-            document.addEventListener("keydown", this.handleEscClose);
-        };
         this.close = () => {
             this.selector.classList.remove("popup_is-opened");
             document.removeEventListener("keydown", this.handleEscClose);
@@ -14,6 +10,10 @@ export class Popup {
             }
         };
         this.selector = document.querySelector(selector);
+    }
+    open() {
+        this.selector.classList.add("popup_is-opened");
+        document.addEventListener("keydown", this.handleEscClose);
     }
     setEventListeners() {
         const closeButton = this.selector.querySelector(".popup__close");
