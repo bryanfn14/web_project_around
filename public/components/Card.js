@@ -22,6 +22,7 @@ export class Card {
     getTemplate() {
         const cardTemplate = document.querySelector(this.selector);
         const cardElement = cardTemplate.content.cloneNode(true);
+        const cardRoot = cardElement.querySelector(".card");
         const cardTitle = cardElement.querySelector(".card__title");
         this.imageElement = cardElement.querySelector(".card__image");
         this.likeButton = cardElement.querySelector(".card__like-button");
@@ -29,7 +30,6 @@ export class Card {
         this.imageElement.src = this.link;
         this.imageElement.alt = this.name;
         cardTitle.textContent = this.name;
-        const cardRoot = cardElement.querySelector(".card");
         return cardRoot;
     }
 }

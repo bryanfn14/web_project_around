@@ -1,3 +1,4 @@
+import { FormValidator } from "./FormValidator.js";
 import { Popup } from "./Popup.js";
 export class PopupWithForm extends Popup {
     constructor(selector, formValidator, handleFormSubmit) {

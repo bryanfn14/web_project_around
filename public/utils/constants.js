@@ -32,3 +32,9 @@ export const initialCards = [
         link: "https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_lago.jpg",
     },
 ];
+export const userName = document.querySelector("#profile-name");
+export const userDescription = document.querySelector("#profile-description");
+export const editProfileForm = document.querySelector("#edit-profile-form");
+export const editProfileButton = document.querySelector(".profile__edit-button");
+export const newCardForm = document.querySelector("#new-card-form");
+export const newCardButton = document.querySelector(".profile__add-button");
