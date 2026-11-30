@@ -5,7 +5,7 @@ export class Popup {
         this.selector = document.querySelector(selector) as HTMLElement;
     }
 
-    public open = (): void => {
+    public open (): void {
         this.selector.classList.add("popup_is-opened");
         document.addEventListener("keydown", this.handleEscClose);
     }
