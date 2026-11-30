@@ -1,5 +1,5 @@
 import { Popup } from "./Popup.js";
-import type { ImagePopupData } from "../types/types.js";
+import type { CardData } from "../types/types.js";
 
 export class PopupWithImage extends Popup {
     private image: HTMLImageElement;
@@ -11,10 +11,14 @@ export class PopupWithImage extends Popup {
         this.caption = this.selector.querySelector(".popup__caption") as HTMLElement;
     }
 
-    public openPopup = (popupData: ImagePopupData) => {
-        this.image.src = popupData.link;
-        this.image.alt = popupData.name;
-        this.caption.textContent = popupData.name;
-        this.open();
+    public open (cardData?: CardData) {
+        if (cardData) {
+          this.image.src = cardData.link};
+        if (cardData) {
+          this.image.alt = cardData.name};
+        if (cardData) {
+          this.caption.textContent = cardData.name};
+
+          super.open();
     }
 }
