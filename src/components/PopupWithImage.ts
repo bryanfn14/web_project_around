@@ -1,9 +1,5 @@
 import { Popup } from "./Popup.js";
-
-interface ImagePopupData {
-    name: string;
-    link: string;
-}
+import type { ImagePopupData } from "../types/types.js";
 
 export class PopupWithImage extends Popup {
     private image: HTMLImageElement;

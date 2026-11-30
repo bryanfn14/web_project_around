@@ -1,4 +1,4 @@
-import type { FormConfig } from "../utils/constants.js"
+import type { FormConfig } from "../types/types.js";
 
 export class FormValidator {
     private config: FormConfig;
@@ -13,7 +13,7 @@ export class FormValidator {
         const errorElement = this.formElement.querySelector<HTMLElement>(`#${inputElement.id}-error`);
         inputElement.classList.add(this.config.inputErrorClass);
         errorElement!.textContent = errorMessage;
-        errorElement!.classList.add(this.config.errorClass)
+        errorElement!.classList.add(this.config.errorClass);
     }
 
     private hideInputError = (inputElement: HTMLInputElement): void => {
@@ -27,7 +27,7 @@ export class FormValidator {
         if (!inputElement.validity.valid) {
             this.showInputError(inputElement, inputElement.validationMessage);
         } else {
-            this.hideInputError(inputElement)
+            this.hideInputError(inputElement);
         }
     }
 

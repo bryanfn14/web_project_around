@@ -1,4 +1,4 @@
-type RendererFunction<T> = (item: T) => HTMLElement;
+import type { RendererFunction } from "../types/types.js";
 
 export class Section<T> {
     private items: T[];

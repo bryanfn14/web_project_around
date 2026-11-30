@@ -1,11 +1,6 @@
-import type { FormValidator } from "./FormValidator.js";
+import { FormValidator } from "./FormValidator.js";
 import { Popup } from "./Popup.js";
-
-interface FormValues {
-    [key: string]: string;
-}
-
-type FormCallback = (input: FormValues) => void;
+import type { FormValues, FormCallback } from "../types/types.js";
 
 export class PopupWithForm extends Popup {
     element!: HTMLFormElement;
@@ -24,7 +19,7 @@ export class PopupWithForm extends Popup {
         const inputValues: FormValues = {};
 
         inputs.forEach((input) => {
-            inputValues[input.name] = input.value; 
+            inputValues[input.name] = input.value;
         });
         return inputValues;
     }

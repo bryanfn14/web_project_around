@@ -1,7 +1,4 @@
-interface CardData {
-    name: string;
-    link: string;
-}
+import type { CardData } from "../types/types.js"
 
 export class Card {
     private name: string;
@@ -23,6 +20,7 @@ export class Card {
     protected getTemplate(): HTMLElement {
         const cardTemplate = document.querySelector(this.selector) as HTMLTemplateElement;
         const cardElement = cardTemplate.content.cloneNode(true) as HTMLElement;
+        const cardRoot = cardElement.querySelector(".card") as HTMLElement;
         const cardTitle = cardElement.querySelector(".card__title") as HTMLElement;
         this.imageElement = cardElement.querySelector(".card__image") as HTMLImageElement;
         this.likeButton = cardElement.querySelector(".card__like-button") as HTMLButtonElement;
@@ -31,8 +29,6 @@ export class Card {
         this.imageElement.src = this.link;
         this.imageElement.alt = this.name;
         cardTitle.textContent = this.name;
-
-        const cardRoot = cardElement.querySelector(".card") as HTMLElement;
 
         return cardRoot;
     }
