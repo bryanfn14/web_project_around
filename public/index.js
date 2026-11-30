@@ -11,7 +11,7 @@ const defaultCardsSection = new Section({
     items: initialCards,
     renderer: (item) => {
         const card = new Card(item, "#card-template", () => {
-            imagePopup.openPopup(item);
+            imagePopup.open(item);
         });
         return card.generateCard();
     }
@@ -34,7 +34,7 @@ editProfileButton.addEventListener("click", () => {
 const newCardFormValidator = new FormValidator(defaultFormConfig, newCardForm);
 const newCardPopup = new PopupWithForm("#new-card-popup", newCardFormValidator, (input) => {
     const card = new Card({ name: input["place-name"], link: input.link }, "#card-template", () => {
-        imagePopup.openPopup({ name: input["place-name"], link: input.link });
+        imagePopup.open({ name: input["place-name"], link: input.link });
     });
     const renderedCard = card.generateCard();
     defaultCardsSection.addItem(renderedCard);
