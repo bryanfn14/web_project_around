@@ -22,7 +22,7 @@ const defaultCardsSection = new Section(
         items: initialCards,
         renderer: (item) => {
             const card = new Card(item, "#card-template", () => {
-                imagePopup.openPopup(item);
+                imagePopup.open(item);
             });
             return card.generateCard();
         }
@@ -53,7 +53,7 @@ const newCardPopup = new PopupWithForm("#new-card-popup", newCardFormValidator, 
     const card = new Card(
         { name: input["place-name"] as string, link: input.link as string },
          "#card-template", () => {
-        imagePopup.openPopup({name: input["place-name"] as string, link: input.link as string})
+        imagePopup.open({name: input["place-name"] as string, link: input.link as string})
     });
     const renderedCard = card.generateCard();
     defaultCardsSection.addItem(renderedCard);
