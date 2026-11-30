@@ -12,11 +12,6 @@ export interface CardData {
     link: string;
 }
 
-export interface ImagePopupData {
-    name: string;
-    link: string;
-}
-
 export interface FormValues {
     [key: string]: string;
 }
