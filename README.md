@@ -61,9 +61,6 @@ Para escalar este proyecto y mejorar su arquitectura, se tienen contempladas las
 - [ ] **Integración con Servidor (Backend):** Conectar la aplicación con un servidor backend para guardar y mantener la persistencia de las tarjetas creadas, los "me gusta" y la información del perfil.
 - [ ] **Actualización de Avatar:** Agregar la funcionalidad para cambiar la foto de perfil del usuario.
 
-## Visita la versión del proyecto aqui
-https://bryanfn14.github.io/web_project_around_es/
-
 ---
 
 ## 👤 Autor
