@@ -57,7 +57,7 @@ editProfileButton.addEventListener("click", () => {
 });
 
 const newCardFormValidator = new FormValidator(defaultFormConfig, newCardForm);
-const newCardPopup = new PopupWithForm(
+const newCard = new PopupWithForm(
   "#new-card-popup",
   newCardFormValidator,
   (input) => {
@@ -73,14 +73,14 @@ const newCardPopup = new PopupWithForm(
     );
     const renderedCard = card.generateCard();
     defaultCardsSection.addItem(renderedCard);
-    newCardPopup.close();
+    newCard.close();
   },
 );
 
-newCardPopup.setEventListeners();
+newCard.setEventListeners();
 
 newCardFormValidator.enableValidation();
 
 newCardButton.addEventListener("click", () => {
-  newCardPopup.open();
+  newCard.open();
 });
