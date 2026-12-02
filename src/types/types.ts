@@ -8,12 +8,12 @@ export interface FormConfig {
 }
 
 export interface CardData {
-    name: string;
-    link: string;
+  name: string;
+  link: string;
 }
 
 export interface FormValues {
-    [key: string]: string;
+  [key: string]: string;
 }
 
 export type RendererFunction<T> = (item: T) => HTMLElement;
