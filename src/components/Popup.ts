@@ -10,7 +10,7 @@ export class Popup {
         document.addEventListener("keydown", this.handleEscClose);
     }
 
-    public close = (): void => {
+    public close (): void {
         this.selector.classList.remove("popup_is-opened")
         document.removeEventListener("keydown", this.handleEscClose);
     }
