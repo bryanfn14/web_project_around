@@ -5,19 +5,12 @@ export class PopupWithImage extends Popup {
         this.image = this.selector.querySelector(".popup__image");
         this.caption = this.selector.querySelector(".popup__caption");
     }
-    open(popupData) {
-        if (popupData) {
-            this.image.src = popupData.link;
+    open(cardData) {
+        if (cardData) {
+            this.image.src = cardData.link;
+            this.image.alt = cardData.name;
+            this.caption.textContent = cardData.name;
         }
-        ;
-        if (popupData) {
-            this.image.alt = popupData.name;
-        }
-        ;
-        if (popupData) {
-            this.caption.textContent = popupData.name;
-        }
-        ;
         super.open();
     }
 }
