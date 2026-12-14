@@ -1,14 +1,5 @@
 export class Card {
-    constructor({ name, link }, selector, handleCardClick) {
-        this.setEventListeners = () => {
-            this.imageElement.addEventListener("click", this.handleCardClick);
-            this.likeButton.addEventListener("click", () => {
-                this.likeButton.classList.toggle("card__like-button_is-active");
-            });
-            this.deleteButton.addEventListener("click", () => {
-                this.element.remove();
-            });
-        };
+    constructor({ name, link, _id }, selector, handleCardClick, handleDeleteCard) {
         this.generateCard = () => {
             this.element = this.getTemplate();
             this.setEventListeners();
@@ -16,8 +7,10 @@ export class Card {
         };
         this.name = name;
         this.link = link;
+        this._id = _id;
         this.selector = selector;
         this.handleCardClick = handleCardClick;
+        this.handleDeleteCard = handleDeleteCard;
     }
     getTemplate() {
         const cardTemplate = document.querySelector(this.selector);
@@ -31,5 +24,10 @@ export class Card {
         this.imageElement.alt = this.name;
         cardTitle.textContent = this.name;
         return cardRoot;
+    }
+    setEventListeners() {
+        this.imageElement.addEventListener("click", this.handleCardClick);
+        this.likeButton.addEventListener("click", () => this.likeButton.classList.toggle("card__like-button_is-active"));
+        this.deleteButton.addEventListener("click", () => this.handleDeleteCard(this._id, this.element));
     }
 }
