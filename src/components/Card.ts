@@ -1,24 +1,29 @@
-import type { CardData } from "../types/types.js";
+import type { CardData, Callback, DeleteCallback } from "../types/types.js";
 
 export class Card {
   private name: string;
   private link: string;
+  private _id: string;
   private selector: string;
   private element!: HTMLElement;
   private imageElement!: HTMLImageElement;
   private likeButton!: HTMLButtonElement;
   private deleteButton!: HTMLButtonElement;
-  private handleCardClick: () => void;
+  private handleCardClick: Callback;
+  private handleDeleteCard: DeleteCallback;
 
   constructor(
-    { name, link }: CardData,
+    { name, link, _id }: CardData,
     selector: string,
-    handleCardClick: () => void,
+    handleCardClick: Callback,
+    handleDeleteCard: DeleteCallback,
   ) {
     this.name = name;
     this.link = link;
+    this._id = _id;
     this.selector = selector;
     this.handleCardClick = handleCardClick;
+    this.handleDeleteCard = handleDeleteCard;
   }
 
   private getTemplate(): HTMLElement {
@@ -47,12 +52,12 @@ export class Card {
 
   private setEventListeners(): void {
     this.imageElement.addEventListener("click", this.handleCardClick);
-    this.likeButton.addEventListener("click", () => {
-      this.likeButton.classList.toggle("card__like-button_is-active");
-    });
-    this.deleteButton.addEventListener("click", () => {
-      this.element.remove();
-    });
+    this.likeButton.addEventListener("click", () =>
+      this.likeButton.classList.toggle("card__like-button_is-active"),
+    );
+    this.deleteButton.addEventListener("click", () =>
+      this.handleDeleteCard(this._id, this.element),
+    );
   }
 
   public generateCard = (): HTMLElement => {
