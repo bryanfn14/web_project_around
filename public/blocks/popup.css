@@ -23,7 +23,7 @@
   background: #000;
   border-radius: 2px;
   border: none;
-  margin-top: 48px;
+  margin-top: 38px;
 }
 
 .popup__button:hover {
@@ -52,7 +52,7 @@
 .popup__content {
   max-width: 430px;
   width: 100%;
-  min-height: 323px;
+  min-height: auto;
   background-color: #fff;
   border-radius: 10px;
   position: relative;
