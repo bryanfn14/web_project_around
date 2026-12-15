@@ -19,7 +19,18 @@
       </header>
       <main class="content">
         <section class="profile page__section">
-          <img class="profile__image" src="./images/avatar.jpg" alt="Avatar" />
+          <div class="profile__avatar-container">
+            <img
+              class="profile__image"
+              src="./images/avatar.jpg"
+              alt="Avatar"
+            />
+            <button
+              aria-label="Editar avatar de perfil"
+              class="profile__avatar-edit-button"
+              type="button"
+            ></button>
+          </div>
           <div class="profile__info">
             <h1 class="profile__title">Jacques Cousteau</h1>
             <button
@@ -157,6 +168,32 @@
         ></button>
         <h3 class="popup__title">¿Estás Seguro?</h3>
         <button class="button popup__button" type="button">Si</button>
+      </div>
+    </div>
+    <div class="popup" id="edit-avatar-popup">
+      <div class="popup__content">
+        <button
+          aria-label="Cerrar ventana emergente"
+          class="popup__close"
+          type="button"
+        ></button>
+        <h3 class="popup__title">Cambiar foto de perfil</h3>
+        <form class="popup__form" id="edit-avatar-profile-form" novalidate>
+          <label class="popup__field">
+            <input
+              id="avatar-link"
+              class="popup__input popup__input_avatar-link"
+              name="avatar"
+              placeholder="Link"
+              type="url"
+              required
+              minlength="2"
+              maxlength="60"
+            />
+            <span class="popup__error" id="avatar-link-error"></span>
+          </label>
+          <button class="button popup__button" type="submit">Guardar</button>
+        </form>
       </div>
     </div>
     <script type="module" src="index.js"></script>
