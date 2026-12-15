@@ -14,6 +14,11 @@ export interface CardData {
   isLiked: boolean;
 }
 
+export interface CardFormData {
+  name: string;
+  link: string;
+}
+
 export interface FormValues {
   [key: string]: string;
 }
@@ -34,3 +39,5 @@ export type RendererFunction<T> = (item: T) => HTMLElement;
 export type FormCallback = (input: FormValues) => void;
 
 export type DeleteCallback = (_id: string, element: HTMLElement) => void;
+
+export type LikeCardCallback = (_id: string, isLiked: boolean) => void;
