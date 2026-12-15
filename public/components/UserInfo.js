@@ -1,7 +1,8 @@
 export class UserInfo {
-    constructor(userSelector, descriptionSelector) {
+    constructor(userSelector, descriptionSelector, imageSelector) {
         this.user = document.querySelector(userSelector);
         this.description = document.querySelector(descriptionSelector);
+        this.image = document.querySelector(imageSelector);
     }
     getUserInfo() {
         return {
@@ -12,5 +13,8 @@ export class UserInfo {
     setUserInfo(name, description) {
         this.user.textContent = name;
         this.description.textContent = description;
+    }
+    setUserAvatar(avatar) {
+        this.image.src = avatar;
     }
 }
