@@ -1,8 +1,18 @@
 export class Popup {
   protected selector: HTMLElement;
+  protected submitButton: HTMLButtonElement | null;
+  protected buttonText: string;
+  protected loadingText: string;
 
-  constructor(selector: string) {
+  constructor(selector: string, loadingText: string = "Guardando...") {
     this.selector = document.querySelector(selector) as HTMLElement;
+    this.submitButton = this.selector.querySelector(".popup__button");
+    if (this.submitButton) {
+      this.buttonText = this.submitButton.textContent;
+    } else {
+      this.buttonText = "";
+    }
+    this.loadingText = loadingText;
   }
 
   public open(): void {
@@ -34,4 +44,14 @@ export class Popup {
       this.close();
     }
   };
+
+  renderLoading(isLoading: boolean): void {
+    if (this.submitButton) {
+      if (isLoading) {
+        this.submitButton.textContent = this.loadingText;
+      } else {
+        this.submitButton.textContent = this.buttonText;
+      }
+    }
+  }
 }
