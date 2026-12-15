@@ -1,11 +1,19 @@
 export class Popup {
-    constructor(selector) {
+    constructor(selector, loadingText = "Guardando...") {
         this.handleEscClose = (event) => {
             if (event.key === "Escape") {
                 this.close();
             }
         };
         this.selector = document.querySelector(selector);
+        this.submitButton = this.selector.querySelector(".popup__button");
+        if (this.submitButton) {
+            this.buttonText = this.submitButton.textContent;
+        }
+        else {
+            this.buttonText = "";
+        }
+        this.loadingText = loadingText;
     }
     open() {
         this.selector.classList.add("popup_is-opened");
@@ -25,5 +33,15 @@ export class Popup {
                 this.close();
             }
         });
+    }
+    renderLoading(isLoading) {
+        if (this.submitButton) {
+            if (isLoading) {
+                this.submitButton.textContent = this.loadingText;
+            }
+            else {
+                this.submitButton.textContent = this.buttonText;
+            }
+        }
     }
 }
