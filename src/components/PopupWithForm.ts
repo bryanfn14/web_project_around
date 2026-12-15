@@ -3,9 +3,9 @@ import { Popup } from "./Popup.js";
 import type { FormValues, FormCallback } from "../types/types.js";
 
 export class PopupWithForm extends Popup {
-  element!: HTMLFormElement;
-  handleFormSubmit: FormCallback;
-  formValidator: FormValidator;
+  private element!: HTMLFormElement;
+  private handleFormSubmit: FormCallback;
+  private formValidator: FormValidator;
 
   constructor(
     selector: string,
@@ -32,7 +32,7 @@ export class PopupWithForm extends Popup {
     return inputValues;
   }
 
-  setEventListeners(): void {
+  public setEventListeners(): void {
     super.setEventListeners();
     this.element.addEventListener("submit", (event: SubmitEvent) => {
       event.preventDefault();
