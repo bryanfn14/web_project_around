@@ -48,6 +48,7 @@ El proyecto evolucionó a partir de una estructura base en HTML y CSS. Su lógic
 - **Clase `PopupWithForm`:** Gestiona formularios, recopila sus datos y ejecuta la acción configurada al enviarlos.
 - **Clase `PopupWithImage`:** Muestra la imagen y el título dentro del cuadro emergente correspondiente.
 - **Clase `UserInfo`:** Obtiene y actualiza la información visible del perfil.
+- **Clase `App`:** Orquesta la inicialización de la aplicación y conecta las clases, los formularios y las solicitudes de la API.
 - **CSS modular:** Los estilos están separados por bloques y organizados mediante componentes.
 
 ---
