@@ -43,7 +43,6 @@
   border-radius: 50%;
   object-fit: cover;
   background-position: center;
-  margin-right: 29px;
 }
 
 .profile__add-button {
@@ -76,6 +75,29 @@
 
 .profile__edit-button:hover {
   opacity: 0.6;
+}
+
+.profile__avatar-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-right: 29px;
+  overflow: hidden;
+}
+
+.profile__avatar-edit-button {
+  position: absolute;
+  inset: 0;
+  background: transparent url("../images/edit-icon.svg") center no-repeat;
+  background-size: 26px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.profile__avatar-container:hover .profile__avatar-edit-button {
+  opacity: 1;
 }
 
 @media screen and (max-width: 959px) {
@@ -134,5 +156,9 @@
     width: 18px;
     height: 18px;
     background-size: 8px 8px;
+  }
+
+  .profile__avatar-container {
+    margin-right: 0;
   }
 }
