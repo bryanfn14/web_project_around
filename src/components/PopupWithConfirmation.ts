@@ -6,7 +6,7 @@ export class PopupWithConfirmation extends Popup {
   private buttonElement!: HTMLButtonElement;
 
   constructor(selector: string, handleConfirm: Callback) {
-    super(selector);
+    super(selector, "Eliminando...");
     this.buttonElement = this.selector.querySelector(
       ".popup__button",
     ) as HTMLButtonElement;
@@ -16,9 +16,5 @@ export class PopupWithConfirmation extends Popup {
   setEventListeners(): void {
     super.setEventListeners();
     this.buttonElement.addEventListener("click", this.handleConfirm);
-  }
-
-  open() {
-    super.open();
   }
 }
