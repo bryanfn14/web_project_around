@@ -59,8 +59,8 @@ Para escalar este proyecto y mejorar su arquitectura, se tienen contempladas las
 
 - [x] **Refactorización modular:** Organizar el código usando clases de TypeScript y módulos ES6 (`import` / `export`).
 - [x] **Validación de formularios:** Implementar validación reutilizable y control de los botones de envío.
-- [ ] **Integración con Servidor (Backend):** Conectar la aplicación con un servidor backend para guardar y mantener la persistencia de las tarjetas creadas, los "me gusta" y la información del perfil.
-- [ ] **Actualización de Avatar:** Agregar la funcionalidad para cambiar la foto de perfil del usuario.
+- [x] **Integración con Servidor (Backend):** Conectar la aplicación con un servidor backend para guardar y mantener la persistencia de las tarjetas creadas, los "me gusta" y la información del perfil.
+- [x] **Actualización de Avatar:** Agregar la funcionalidad para cambiar la foto de perfil del usuario.
 
 ---
 
