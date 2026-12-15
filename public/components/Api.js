@@ -3,17 +3,45 @@ export class Api {
         this.baseUrl = baseUrl;
         this.headers = headers;
     }
+    handleRequestError(methodName, err) {
+        console.error(`Error en ${methodName}:`, err);
+        throw err;
+    }
     async getUserInfo() {
         try {
             const res = await fetch(`${this.baseUrl}/users/me/`, {
                 method: "GET",
                 headers: this.headers,
             });
-            const userData = await res.json();
-            return userData;
+            if (res.ok) {
+                return await res.json();
+            }
+            else {
+                throw new Error(`Error: ${res.status}`);
+            }
         }
         catch (err) {
-            throw err;
+            this.handleRequestError("getUserInfo", err);
+        }
+    }
+    async setUserAvatar(avatar) {
+        try {
+            const res = await fetch(`${this.baseUrl}/users/me/avatar`, {
+                method: "PATCH",
+                headers: this.headers,
+                body: JSON.stringify({
+                    avatar: avatar,
+                }),
+            });
+            if (res.ok) {
+                return await res.json();
+            }
+            else {
+                throw new Error(`Error: ${res.status}`);
+            }
+        }
+        catch (err) {
+            this.handleRequestError("setUserAvatar", err);
         }
     }
     async editProfileInfo(name, about) {
@@ -26,11 +54,15 @@ export class Api {
                     about: about,
                 }),
             });
-            const editProfileData = await res.json();
-            return editProfileData;
+            if (res.ok) {
+                return await res.json();
+            }
+            else {
+                throw new Error(`Error: ${res.status}`);
+            }
         }
         catch (err) {
-            throw err;
+            this.handleRequestError("editProfileInfo", err);
         }
     }
     async getInitialCards() {
@@ -39,42 +71,54 @@ export class Api {
                 method: "GET",
                 headers: this.headers,
             });
-            const cardData = await res.json();
-            return cardData;
+            if (res.ok) {
+                return await res.json();
+            }
+            else {
+                throw new Error(`Error: ${res.status}`);
+            }
         }
         catch (err) {
-            throw err;
+            this.handleRequestError("getInitialCards", err);
         }
     }
-    async createNewCard(name, link) {
+    async createNewCard(data) {
         try {
             const res = await fetch(`${this.baseUrl}/cards/`, {
                 method: "POST",
                 headers: this.headers,
                 body: JSON.stringify({
-                    name: name,
-                    link: link,
+                    name: data.name,
+                    link: data.link,
                 }),
             });
-            const createNewCard = await res.json();
-            return createNewCard;
+            if (res.ok) {
+                return await res.json();
+            }
+            else {
+                throw new Error(`Error: ${res.status}`);
+            }
         }
         catch (err) {
-            throw err;
+            this.handleRequestError("createNewCard", err);
         }
     }
-    async isLikedCard(_id, isLiked) {
+    async toggleLike(_id, isLiked) {
         try {
-            const method = isLiked ? "PUT" : "DELETE";
+            const method = isLiked ? "DELETE" : "PUT";
             const res = await fetch(`${this.baseUrl}/cards/${_id}/likes/`, {
                 method: method,
                 headers: this.headers,
             });
-            const isLikedCard = await res.json();
-            return isLikedCard;
+            if (res.ok) {
+                return await res.json();
+            }
+            else {
+                throw new Error(`Error: ${res.status}`);
+            }
         }
         catch (err) {
-            throw err;
+            this.handleRequestError("toggleLike", err);
         }
     }
     async deleteCard(_id) {
@@ -83,11 +127,15 @@ export class Api {
                 method: "DELETE",
                 headers: this.headers,
             });
-            const deletedCard = await res.json();
-            return deletedCard;
+            if (res.ok) {
+                return await res.json();
+            }
+            else {
+                throw new Error(`Error: ${res.status}`);
+            }
         }
         catch (err) {
-            throw err;
+            this.handleRequestError("deleteCard", err);
         }
     }
 }
