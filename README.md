@@ -2,68 +2,69 @@
 
 ---
 
-## Descripción del Proyecto
+## Project Description
 
-Around US es una aplicación web interactiva en la que los usuarios pueden editar su perfil y compartir lugares mediante tarjetas con título e imagen.
+Around US is an interactive web application where users can edit their profile and share places through cards with a title and an image.
 
-El proyecto evolucionó a partir de una estructura base en HTML y CSS. Su lógica fue refactorizada a **TypeScript**, utilizando una arquitectura modular basada en clases y programación orientada a objetos para facilitar el mantenimiento, la organización y la reutilización del código.
+The project evolved from a basic HTML and CSS structure. Its logic was refactored into **TypeScript**, using a modular class-based architecture and object-oriented programming to improve maintainability, organization, and code reuse.
 
 ---
 
-## Tecnologías Utilizadas
+## Technologies Used
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Javascript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=github&logoColor=white)
 
 ---
 
-## Funcionalidades Principales
+## Main Features
 
-- **Edición del perfil:** Permite modificar el nombre y la descripción del usuario desde una ventana emergente.
-- **Creación de tarjetas:** Permite agregar nuevos lugares proporcionando un título y el enlace a una imagen.
-- **Galería de tarjetas:** Renderiza una colección inicial de seis lugares al cargar la aplicación.
-- **Me gusta:** Permite activar y desactivar el estado de “Me gusta” de cada tarjeta.
-- **Eliminación de tarjetas:** Permite borrar cualquier tarjeta de la interfaz.
-- **Vista ampliada:** Abre las imágenes en una ventana emergente.
-- **Validación de formularios:** Comprueba los datos ingresados en tiempo real y habilita o deshabilita el botón de envío según su validez.
-- **Cierre de ventanas emergentes:** Las ventanas pueden cerrarse con el botón de cerrar, haciendo clic fuera de su contenido o pulsando `Esc`.
-- **Manipulación dinámica del DOM:** Crea, modifica y elimina elementos visuales según las acciones del usuario.
-- **Manejo de eventos:** Responde a eventos como `click`, `submit`, `input` y `keydown`.
-
----
-
-## Arquitectura y Técnicas Utilizadas
-
-- **Refactorización con TypeScript:** La interfaz fue desarrollada con tipado estático y módulos ES6.
-- **Programación orientada a objetos:** La funcionalidad se organiza en clases con responsabilidades específicas.
-- **Desacoplamiento:** Las clases reciben funciones y datos externos en lugar de crear instancias innecesarias entre sí.
-- **Clase `Card`:** Crea cada tarjeta, configura su contenido y gestiona sus acciones de “Me gusta”, eliminación y apertura de imagen.
-- **Clase `Section`:** Renderiza colecciones de elementos dentro de un contenedor del DOM.
-- **Clase `FormValidator`:** Valida los campos de cada formulario y controla el estado del botón de envío.
-- **Clase `Popup`:** Centraliza el comportamiento común de las ventanas emergentes y el cierre con `Esc`.
-- **Clase `PopupWithForm`:** Gestiona formularios, recopila sus datos y ejecuta la acción configurada al enviarlos.
-- **Clase `PopupWithImage`:** Muestra la imagen y el título dentro del cuadro emergente correspondiente.
-- **Clase `UserInfo`:** Obtiene y actualiza la información visible del perfil.
-- **Clase `App`:** Orquesta la inicialización de la aplicación y conecta las clases, los formularios y las solicitudes de la API.
-- **CSS modular:** Los estilos están separados por bloques y organizados mediante componentes.
+- **Profile editing:** Allows users to change their name and description from a popup.
+- **Card creation:** Allows users to add new places by providing a title and an image URL.
+- **Card gallery:** Renders an initial collection of six places when the application loads.
+- **Likes:** Allows users to activate and deactivate the like status of each card.
+- **Card deletion:** Allows users to delete any card from the interface.
+- **Expanded view:** Opens images in a popup.
+- **Form validation:** Checks entered data in real time and enables or disables the submit button according to its validity.
+- **Popup closing:** Popups can be closed with the close button, by clicking outside their content, or by pressing `Esc`.
+- **Dynamic DOM manipulation:** Creates, modifies, and removes visual elements according to user actions.
+- **Event handling:** Responds to events such as `click`, `submit`, `input`, and `keydown`.
 
 ---
 
-## Planes de Mejora y Futuras Actualizaciones
+## Architecture and Techniques Used
 
-Para escalar este proyecto y mejorar su arquitectura, se tienen contempladas las siguientes mejoras:
-
-- [x] **Refactorización modular:** Organizar el código usando clases de TypeScript y módulos ES6 (`import` / `export`).
-- [x] **Validación de formularios:** Implementar validación reutilizable y control de los botones de envío.
-- [x] **Integración con Servidor (Backend):** Conectar la aplicación con un servidor backend para guardar y mantener la persistencia de las tarjetas creadas, los "me gusta" y la información del perfil.
-- [x] **Actualización de Avatar:** Agregar la funcionalidad para cambiar la foto de perfil del usuario.
+- **TypeScript refactoring:** The interface was developed with static typing and ES6 modules.
+- **Object-oriented programming:** Functionality is organized into classes with specific responsibilities.
+- **Decoupling:** Classes receive external functions and data instead of creating unnecessary instances of each other.
+- **`Card` class:** Creates each card, configures its content, and manages its like, delete, and image-opening actions.
+- **`Section` class:** Renders collections of elements inside a DOM container.
+- **`FormValidator` class:** Validates the fields of each form and controls the submit button state.
+- **`Popup` class:** Centralizes common popup behavior and closing with `Esc`.
+- **`PopupWithForm` class:** Manages forms, collects their data, and executes the configured action when submitted.
+- **`PopupWithConfirmation`** Show a confirmation to delete the selected card.
+- **`PopupWithImage` class:** Displays the image and title inside the corresponding popup.
+- **`UserInfo` class:** Gets and updates the profile information displayed on the page.
+- **`App` class:** Orchestrates application initialization and connects the classes, forms, and API requests.
+- **Modular CSS:** Styles are separated into blocks and organized by components.
 
 ---
 
-## 👤 Autor
+## Improvement Plans and Future Updates
+
+The following improvements are planned to scale the project and improve its architecture:
+
+- [x] **Modular refactoring:** Organize the code using TypeScript classes and ES6 modules (`import` / `export`).
+- [x] **Form validation:** Implement reusable validation and submit-button controls.
+- [x] **Backend integration:** Connect the application to a backend server to persist created cards, likes, and profile information.
+- [x] **Avatar update:** Add functionality to change the user's profile picture.
+
+---
+
+## 👤 Author
 
 - **Bryan Fernández** - [bryanfn14](https://github.com/bryanfn14)
